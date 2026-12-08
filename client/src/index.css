@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+}
+
+/* 3D Swivel & Transition Animations for LED Display */
+@keyframes swivel360 {
+  0% {
+    transform: rotateY(0deg) rotateX(4deg);
+  }
+  50% {
+    transform: rotateY(180deg) rotateX(-4deg);
+  }
+  100% {
+    transform: rotateY(360deg) rotateX(4deg);
+  }
+}
+
+@keyframes swivelPendulum {
+  0% {
+    transform: rotateY(-32deg) rotateX(4deg) scale(1);
+  }
+  50% {
+    transform: rotateY(32deg) rotateX(-3deg) scale(1.04);
+  }
+  100% {
+    transform: rotateY(-32deg) rotateX(4deg) scale(1);
+  }
+}
+
+@keyframes shineSweep {
+  0% {
+    transform: translateX(-140%) skewX(-24deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.45;
+  }
+  60% {
+    transform: translateX(180%) skewX(-24deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(180%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ledEnterFade {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ledEnterSlide {
+  from {
+    opacity: 0;
+    transform: translateX(48px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes ledEnterZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ledEnterFlip {
+  from {
+    opacity: 0;
+    transform: perspective(1400px) rotateY(-18deg) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1400px) rotateY(0deg) scale(1);
+  }
+}
+
+.animate-led-fade {
+  animation: ledEnterFade 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-led-slide {
+  animation: ledEnterSlide 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-led-zoom {
+  animation: ledEnterZoom 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-led-flip {
+  animation: ledEnterFlip 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
