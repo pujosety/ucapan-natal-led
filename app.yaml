@@ -2,19 +2,6 @@ kind: wasmer.io/App.v0
 name: ucapan-natal-led
 owner: pujosety
 package: .
-debug: true
 env:
   NODE_ENV: production
-  HOST: "0.0.0.0"
-  PORT: "8080"
-  DATA_DIR: /data/ucapan-natal
-volumes:
-  - name: ucapan-natal-data
-    mount: /data/ucapan-natal
-scripts:
-  install: |
-    npm install
-  build: |
-    npm run build
-  start: |
-    NODE_ENV=production node dist-server/server/src/index.js
+  DATA_DIR: /tmp/ucapan-natal-data
