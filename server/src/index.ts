@@ -33,8 +33,12 @@ export function createAppServer(options?: { port?: number; dataDir?: string }): 
 
       app.use('/api', createApiRouter(store, hub, actualPort));
 
-      const distDir = path.resolve(process.cwd(), 'dist');
-      if (fs.existsSync(distDir)) {
+      const candidates = [
+        path.resolve(__dirname, 'dist'),
+        path.resolve(process.cwd(), 'dist'),
+      ];
+      const distDir = candidates.find((dir) => fs.existsSync(dir));
+      if (distDir) {
         app.use(express.static(distDir));
         app.get('*', (req, res, next) => {
           if (req.path.startsWith('/api') || req.path.startsWith('/uploads') || req.path.startsWith('/ws')) {

@@ -1,4 +1,5 @@
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import crypto from 'crypto';
 import { DEFAULT_SETTINGS, sanitizeText } from '../../shared/defaults';
@@ -73,11 +74,16 @@ export class AppStore {
   private db: DbSchema;
 
   constructor(baseDataDir = path.resolve(process.cwd(), 'data')) {
-    this.dataDir = baseDataDir;
+    try {
+      fs.mkdirSync(baseDataDir, { recursive: true });
+      this.dataDir = baseDataDir;
+    } catch {
+      this.dataDir = path.join(os.tmpdir(), 'ucapan-natal-data');
+      fs.mkdirSync(this.dataDir, { recursive: true });
+    }
     this.uploadsDir = path.join(this.dataDir, 'uploads');
     this.dbPath = path.join(this.dataDir, 'db.json');
 
-    fs.mkdirSync(this.dataDir, { recursive: true });
     fs.mkdirSync(this.uploadsDir, { recursive: true });
 
     this.db = this.load();
